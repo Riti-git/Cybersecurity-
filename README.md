@@ -1,8 +1,12 @@
 # Cybersecurity-
 Cybersecurity Fundamentals and Tools exploration
 
-Week 1
-Installation
+Week 3
+[Week_3.pdf](https://github.com/user-attachments/files/35224546/Week_3.pdf)
+Password Cracking:
+  1. Calculate hash 
+  2. Crack password through dictionary attack 
+
 
 Week 2
 [w2 final report (1).pdf](https://github.com/user-attachments/files/35004187/w2.final.report.1.pdf)
@@ -26,3 +30,5 @@ Week 2
    $ theHarvester -d microsoft.com -l 1000 -b baidu
    $ theHarvester -d microsoft.com -l 50 -b all
 
+Week 1
+Installation
