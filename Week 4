@@ -1,0 +1,11 @@
+Week 4
+Target: https://medirozahospital.com Engagement Type: Black-box Penetration Test 
+Duration: 5 Days 
+Authorization: Written permission granted by Mediroza General Hospital via NetworkWalks training engagement
+
+M1 :
+1. Authentication bypass through SQL Injection on the patient portal.
+The patient portal login form was found to be vulnerable to SQL Injection.
+username=admin'--
+
+2. A publicly exposed database backup containing staff and shareholder records.
