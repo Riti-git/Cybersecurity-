@@ -8,4 +8,107 @@ M1 :
 The patient portal login form was found to be vulnerable to SQL Injection.
 username=admin'--
 
+M2 :
+1. A publicly exposed database backup containing staff and shareholder records.
+NetworkWalks Hash Calculator
+NetworkWalks Password Cracker
+
+M3 :
+The directory was accessible without authentication and contained an old SQL database backup.
+
+
+🔹 EXECUTIVE SUMMARY
+
+3 significant vulnerabilities in the Mediroza General Hospital web infrastructure:
+
+1. Authentication bypass through SQL Injection on the patient portal.
 2. A publicly exposed database backup containing staff and shareholder records.
+3. Weak passwords protecting confidential patient laboratory reports.
+Together, these findings could allow an unauthorized attacker to access sensitive patient medical records and internal organizational information without valid credentials.
+
+
+🔹 SCOPE AND METHODOLOGY
+
+The assessment was limited to medirozahospital.com
+Its publicly accessible subpaths and resources within the authorized scope.
+
+Tools Used
+The following tools and utilities were used during the assessment:
+whois
+nslookup
+dnsrecon
+whatweb
+wafw00f
+curl
+NetworkWalks Hash Calculator
+NetworkWalks Password Cracker
+pdfcrack
+john
+
+Testing Approach
+The penetration test followed the following methodology:
+Passive reconnaissance
+DNS and domain enumeration
+Web technology fingerprinting
+HTTP header analysis
+WAF detection
+Content discovery
+Review of robots.txt
+Directory and file enumeration
+Authentication testing
+Vulnerability validation
+Controlled retrieval of exposed files
+Offline password-strength testing
+Risk assessment
+Remediation recommendations
+
+
+🔹 FINDINGS AND PROOFS OF EXPLOITATION
+Reconnaissance was performed to collect publicly available information about the target using authorized Kali Linux tools.
+
+WHOIS
+WHOIS was used to gather domain registration information, including registrar details, registration/expiry information, and name servers.
+
+WhatWeb
+WhatWeb was used to identify technologies and software components used by the target website.
+
+NSLookup
+NSLookup was used to resolve the target domain and identify its associated IP address and DNS information.
+
+cURL
+cURL was used to inspect HTTP response headers and identify information disclosed by the web server.
+
+This can help identify:
+
+Web server technologies
+HTTP security headers
+Server information
+Redirects
+Other HTTP-level information
+WAFW00F
+DNSRecon
+
+DNS records
+Mail servers
+Name servers
+SPF information
+Other publicly available DNS configuration details
+
+🔹 RISK RATING SUMMARY
+SQL Injection — Authentication Bypass (Critical)	
+                Potential unauthorized access to patient portal and sensitive medical information
+Weak PDF Passwords	(Medium)	
+                Weak protection of sensitive patient documents
+Exposed Database Backup	(Critical)	
+                Unauthorized disclosure of employee, financial, and organizational information
+
+🔹 RECOMMENDATION AND REMEDIATON
+
+1. Fix SQL Injection -
+Use parameterized queries or prepared statements for all database operations.
+Avoid constructing SQL queries by directly concatenating user-controlled input.
+
+2. Remove or Secure /old/
+3. Improve Password Security
+4. Do Not Use robots.txt as a Security Mechanism
+5. Implement Rate Limiting and WAF Protection
